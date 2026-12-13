@@ -1,362 +1,149 @@
-import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { container, h2, kicker, lede, panel } from "../lib/classes";
-import { useMediaQuery } from "../lib/useMediaQuery";
+import { ArrowUpRight, Printer } from "lucide-react";
+import { container, kicker } from "../lib/classes";
 import { usePageTitle } from "../lib/usePageTitle";
+import "./Cv.css";
 
-const site = "https://www.multilingual.no";
-
-const roles = [
+const experience = [
   {
-    role: "AI Quality Rater",
-    company: "Mindy-Support",
-    meta: "Freelance · Remote",
-    period: "Dec 2024 — Present",
-    points: [
-      "Reads model answers against written checks: safety, factual fit, coherence, policy, whether the answer matches the request, and overall quality. The work covers more than 15 domains.",
-      "Ranks several answers against each other and writes the reason, for training and quality review.",
-      "Marks issues in the evaluation tools, with the category, the guideline, and a trace back to the text.",
-      "Covers safety and moderation, content understanding, visual tasks, translation, and domain-specific checks.",
-      "Works remotely, in set project blocks, to the stated quality bar.",
-    ],
+    date: "Feb 2026",
+    title: "Language quality & annotation",
+    organisation: "RWS and Outlier · Project assignments",
+    text: "I label errors in multilingual content and explain how each decision follows the project guidelines.",
   },
   {
-    role: "Independent AI Systems Research",
-    company: "Self-directed projects",
-    meta: "Prototyping · Workflow design",
-    period: "2024 — Present",
-    points: [
-      "Designed a platform concept where a person can set up, run, and watch a workflow from written instructions.",
-      "Split the setup into reusable steps, with a view of whether a run is ready to use.",
-      "Compared models and tools on free and low-cost plans: whether they followed the prompt, how often they failed, and where they stopped being practical.",
-      "Keeps recent project work on GitHub so decisions and changes can be reviewed.",
-      "Treats the experiments as research into how those workflows should be configured and improved.",
-    ],
+    date: "Dec 2024",
+    title: "AI quality rater",
+    organisation: "Mindy Support · Freelance",
+    text: "I compare answers for accuracy, safety and clarity across more than 15 domains. When I rank one answer above another, I cite the wording that made the difference.",
   },
   {
-    role: "Turkish Translator & Interpreter",
-    company: "Tolkenett",
-    meta: "Freelance · Norway",
-    period: "Nov 2021 — Present",
-    points: [
-      "Norwegian–Turkish interpretation and translation in legal, medical, and corporate settings.",
-      "Checks terms, facts, and the source meaning, including under time pressure.",
-      "Keeps structured notes, and asks when a line is unclear.",
-    ],
+    date: "Nov 2021",
+    title: "Norwegian–Turkish interpreter & translator",
+    organisation: "Tolkenett · Freelance",
+    text: "I interpret conversations and translate documents in legal, medical and business settings. I check specialist terms and clarify ambiguous wording with the speaker.",
   },
-];
-
-const capabilities = [
-  {
-    title: "Review of model output",
-    body: "Rubric-based checks, edge cases, multi-turn behaviour, ranking answers, and naming the failure.",
-    tags: ["Rubrics", "Pass/fail", "Traces", "Edge cases"],
-  },
-  {
-    title: "Technical evaluation",
-    body: "Modular workflows, whether a prompt reaches the tool, trace review, and the limits of a deployment.",
-    tags: ["Workflows", "Reliability", "Prompts", "Architecture"],
-  },
-  {
-    title: "Delivery",
-    body: "Remote asynchronous work, a written record of each change, and GitHub as the place that record is kept.",
-    tags: ["Async", "Docs first", "GitHub", "Self-led"],
-  },
-  {
-    title: "Languages",
-    body: "Turkish and Kurdish as native languages, professional Norwegian and English, fluent Swedish, intermediate German, and basic Arabic.",
-    tags: ["7 languages", "Localisation"],
-  },
-];
-
-const stack = [
-  "Model-output review",
-  "Rubric design",
-  "Failure patterns",
-  "Multi-turn analysis",
-  "Structured feedback",
-  "Preference ranking",
-  "Safety review",
-  "Factuality checks",
-  "Localisation QA",
-  "JavaScript",
-  "React",
-  "HTML and CSS",
-  "Git and GitHub",
-  "VS Code",
-  "Azure Fundamentals",
-  "AWS Fundamentals",
-];
-
-const credentials = [
-  { name: "Safety and moderation", items: ["AFM v3", "GM Safety"] },
-  { name: "Content understanding", items: ["CYU", "CYU News Topic"] },
-  { name: "Visual content", items: ["VCG TTI", "VCG Message", "VCG ADM", "VCG Genmoji"] },
-  { name: "Translation and proofreading", items: ["TA IP", "TA Proofreading"] },
-  { name: "Domain-specific", items: ["DE", "LE", "Ogma PR", "Modules still in progress"] },
-];
-
-const training = [
-  "Front-end web development certificate (self-paced)",
-  "Generative AI fundamentals",
-  "Azure Fundamentals",
-  "AWS Cloud Practitioner",
 ];
 
 const languages = [
-  { name: "Turkish", level: "Native", lang: "tr" },
-  { name: "Kurdish", level: "Native", lang: "ku" },
-  { name: "Norwegian", level: "Professional", lang: "nb" },
-  { name: "English", level: "Professional", lang: "en" },
-  { name: "Swedish", level: "Fluent", lang: "sv" },
-  { name: "German", level: "Intermediate", lang: "de" },
-  { name: "Arabic", level: "Basic conversational", lang: "ar" },
+  ["Turkish", "Native"],
+  ["Kurdish", "Native"],
+  ["Norwegian", "Fluent"],
+  ["English", "Fluent"],
+  ["Swedish", "Conversational"],
+  ["German", "Conversational"],
+  ["Arabic", "Basic spoken"],
 ];
 
 const projects = [
   {
-    name: "Workflow platform (concept)",
-    status: "Prototype · Ongoing",
-    body: "A concept for setting up and running multi-step workflows from written instructions, with a view of the run.",
-    href: "https://github.com/ZeZilly",
+    name: "Localisation demo",
+    repo: "Zekk-s/ai-localization-demo",
+    detail: "FastAPI · Vite",
+    summary: "A translation interface with a mock provider for testing the flow without sending text to an external service.",
   },
   {
-    name: "Multi-model evaluation harness",
-    status: "Research · 2025",
-    body: "Compared prompt fit, reliability, and failure modes across models on free and low-cost plans.",
-    href: "https://github.com/ZeZilly",
+    name: "Media pipeline",
+    repo: "Zekiog/media-pipeline",
+    detail: "Python · FFmpeg",
+    summary: "Local tools that turn speech into timed subtitles and extract printed text from images for review.",
   },
   {
-    name: "multilingual.no",
-    status: "Live",
-    body: "The public site for the language work: localisation, terminology, review, and interpretation.",
-    href: site,
+    name: "Z3K approval checks",
+    repo: "Zekiog/z3k-approval-gate-case-study",
+    detail: "Rust · Case study",
+    summary: "Three unit tests show how a proposed file change is previewed, checked against policy and blocked if denied.",
   },
 ];
 
+const heading = "font-display text-4xl tracking-tight";
+const link = "inline-flex items-center gap-1 underline decoration-primary/50 underline-offset-4 hover:text-primary";
+
 export default function Cv() {
-  usePageTitle("Web-ID | Mehmet Zeki Oguz");
+  usePageTitle("Mehmet Zeki Oguz | Language quality & AI evaluation | CV");
 
   return (
-    <main>
-      <header className="border-b border-outline-variant pt-28 pb-16 md:pt-36 md:pb-24">
-        <div className={`${container} grid md:grid-cols-12`}>
-          <div className="md:col-span-9">
-            <p className={kicker}>Trondheim · Remote</p>
-            <h1 className="mt-4 font-display text-[clamp(2.75rem,6vw,5.25rem)] leading-[0.94] tracking-[-0.035em] text-on-surface">
-              Mehmet Zeki Oguz
-            </h1>
-            <p className="mt-4 text-lg text-primary">Multilingual quality specialist</p>
-            <p className={`${lede} mt-5`}>
-              Localisation, terminology, review of model output, and interpretation. Norwegian,
-              Turkish, and English, with further languages below. Open to remote work.
-            </p>
-            <p className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              <a className="text-primary underline" href={site}>
-                multilingual.no
-              </a>
-              <a className="text-on-surface hover:text-primary" href="mailto:zeki@multilingual.no">
-                zeki@multilingual.no
-              </a>
-              <a className="text-on-surface hover:text-primary" href="tel:+4745546080">
-                +47 455 46 080
-              </a>
-              <a className="text-on-surface hover:text-primary" href="https://www.linkedin.com/in/zekiogz/">
-                LinkedIn
-              </a>
-              <a className="text-on-surface hover:text-primary" href="https://github.com/ZeZilly">
-                GitHub
-              </a>
-            </p>
-          </div>
+    <main className={`cv ${container} pb-20 pt-28 md:pt-36`}>
+      <header id="profile" className="grid gap-8 pb-12 lg:grid-cols-[2fr_1fr] lg:gap-16">
+        <div>
+          <p className={kicker}>Curriculum vitae · Norway · Remote</p>
+          <h1 className="mt-6 font-display text-[clamp(2.6rem,6.2vw,5.4rem)] leading-none tracking-[-0.045em]">
+            Mehmet Zeki Oguz
+          </h1>
+          <p className="mt-2 text-xl text-primary md:text-2xl">Language quality &amp; AI evaluation</p>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-on-surface-variant">
+            I work across Norwegian, Turkish and English. As an interpreter, I listen for the
+            small shifts in meaning that can change a decision. I bring the same attention to
+            translations, AI responses and the tools I build to review them.
+          </p>
         </div>
+        <address id="contact" className="flex flex-col items-start gap-3 border-l border-primary/50 pl-6 not-italic lg:justify-center">
+          <p className={kicker}>Contact</p>
+          <a className={link} href="mailto:zeki@multilingual.no">zeki@multilingual.no</a>
+          <a className={link} href="tel:+4745546080">+47 455 46 080</a>
+          <div className="flex gap-5">
+            <a className={link} href="https://github.com/Zekiog">GitHub <ArrowUpRight size={15} /></a>
+            <a className={link} href="https://www.linkedin.com/in/zekiogz/">LinkedIn <ArrowUpRight size={15} /></a>
+          </div>
+          <button type="button" onClick={() => window.print()} className="mt-2 inline-flex min-h-11 items-center gap-2 border border-outline px-4 text-sm hover:bg-surface-container print:hidden">
+            <Printer size={16} /> Print / Save PDF
+          </button>
+        </address>
       </header>
 
-      <Section id="profile" kicker="Profile" title="What the work is.">
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="space-y-4 text-lg leading-relaxed text-on-surface-variant md:col-span-7">
-            <p>
-              The work sits between language and review of model output. Over the last year the
-              reviews have covered more than fifteen domains, from safety and moderation to
-              translation and ranking one answer against another.
-            </p>
-            <p>
-              Alongside that, I test workflows that use more than one model, on real budgets: how
-              they should be set up, where they fail, and what is worth keeping.
-            </p>
-            <p>
-              Before that, more than ten years of translation and interpretation in Norwegian,
-              Turkish, English, and Swedish. That work is mostly about ambiguity, a shift in
-              context, and a record someone else can check.
-            </p>
-          </div>
-          <dl className="grid grid-cols-2 gap-6 md:col-span-5">
-            {[
-              ["15+", "Evaluation domains"],
-              ["7", "Languages"],
-              ["4+", "Years in review"],
-              ["100%", "Remote"],
-            ].map(([value, label]) => (
-              <div key={label} className="border-t border-outline-variant pt-3">
-                <dt className="font-display text-3xl text-on-surface">{value}</dt>
-                <dd className="mt-1 text-sm text-on-surface-variant">{label}</dd>
-              </div>
+      <div className="cv-columns grid gap-12 border-t border-outline-variant py-12 lg:grid-cols-[2fr_1fr] lg:gap-16">
+        <section id="experience">
+          <h2 className={heading}>Experience</h2>
+          <ol className="mt-7 space-y-8">
+            {experience.map(({ date, title, organisation, text }) => (
+              <li key={title} className="grid gap-2 sm:grid-cols-[7rem_1fr] sm:gap-5">
+                <p className="pt-1 text-sm text-primary">From {date}</p>
+                <div>
+                  <h3 className="font-display text-2xl leading-tight">{title}</h3>
+                  <p className="mt-1 text-sm text-primary">{organisation}</p>
+                  <p className="mt-2 leading-relaxed text-on-surface-variant">{text}</p>
+                </div>
+              </li>
             ))}
-          </dl>
+          </ol>
+        </section>
+        <div>
+          <section id="languages">
+            <h2 className={heading}>Languages</h2>
+            <dl className="mt-5 divide-y divide-outline-variant">
+              {languages.map(([name, level]) => (
+                <div key={name} className="flex items-baseline justify-between gap-2 py-2">
+                  <dt>{name}</dt>
+                  <dd className="text-sm text-primary">{level}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+          <section id="credentials" className="mt-9">
+            <h2 className={heading}>Training</h2>
+            <p className="mt-4">Front-end web development certificate · 2024</p>
+            <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">
+              Evaluation training at Mindy Support covered safety, visual content, translation and proofreading.
+            </p>
+          </section>
         </div>
-      </Section>
+      </div>
 
-      <Section id="experience" kicker="Experience" title="Roles and dates.">
-        <ol className="space-y-12">
-          {roles.map((item) => (
-            <li key={item.role} className="grid gap-4 border-t border-outline-variant pt-8 md:grid-cols-12">
-              <div className="md:col-span-4">
-                <p className="font-display text-2xl text-on-surface">{item.role}</p>
-                <p className="mt-2 text-primary">{item.company}</p>
-                <p className="mt-1 text-sm text-on-surface-variant">{item.meta}</p>
-                <p className="mt-1 text-sm text-on-surface-variant">{item.period}</p>
-              </div>
-              <ul className="space-y-3 text-on-surface-variant md:col-span-8">
-                {item.points.map((point) => (
-                  <li key={point} className="leading-relaxed">
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      <Section id="skills" kicker="Skills" title="What I use on a job.">
-        <div className="grid gap-4 md:grid-cols-2">
-          {capabilities.map((item) => (
-            <article key={item.title} className={panel}>
-              <h3 className="font-display text-2xl text-on-surface">{item.title}</h3>
-              <p className="mt-3 leading-relaxed text-on-surface-variant">{item.body}</p>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {item.tags.map((tag) => (
-                  <li key={tag} className="border border-outline-variant px-2 py-1 text-xs uppercase tracking-[0.14em] text-on-surface-variant">
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-        <h3 className="mt-12 font-display text-2xl text-on-surface">Tools and checks</h3>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {stack.map((item) => (
-            <li key={item} className="bg-surface-container px-3 py-2 text-sm text-on-surface">
-              {item}
+      <section id="projects" className="border-t border-outline-variant pt-12">
+        <h2 className={heading}>Selected projects</h2>
+        <ul className="mt-7 grid gap-6 md:grid-cols-3">
+          {projects.map(({ name, repo, detail, summary }) => (
+            <li key={repo} className="border-t border-primary/60 pt-5">
+              <p className={kicker}>{detail}</p>
+              <h3 className="mt-3 font-display text-2xl">
+                <a className="flex items-center justify-between gap-2 hover:text-primary" href={`https://github.com/${repo}`} aria-label={`${name} on GitHub`}>
+                  {name} <ArrowUpRight className="shrink-0 text-primary" size={20} />
+                </a>
+              </h3>
+              <p className="mt-2 leading-relaxed text-on-surface-variant">{summary}</p>
             </li>
           ))}
         </ul>
-      </Section>
-
-      <Section id="languages" kicker="Languages" title="Seven, with a level on each.">
-        <ul className="divide-y divide-outline-variant border-y border-outline-variant">
-          {languages.map((language) => (
-            <li key={language.lang} className="flex items-baseline justify-between gap-6 py-4">
-              <span className="font-display text-3xl text-on-surface" lang={language.lang}>
-                {language.name}
-              </span>
-              <span className="text-sm text-on-surface-variant">{language.level}</span>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section id="credentials" kicker="Credentials" title="Named checks already passed.">
-        <div className="grid gap-8 md:grid-cols-2">
-          {credentials.map((group) => (
-            <div key={group.name}>
-              <h3 className="text-sm uppercase tracking-[0.16em] text-primary">{group.name}</h3>
-              <ul className="mt-3 space-y-1 text-on-surface">
-                {group.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <h3 className="mt-12 font-display text-2xl text-on-surface">Training</h3>
-        <ul className="mt-4 space-y-2 text-on-surface-variant">
-          {training.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section id="projects" kicker="Projects" title="Three pieces of work.">
-        <div className="grid gap-4 md:grid-cols-3">
-          {projects.map((project) => (
-            <article key={project.name} className={panel}>
-              <p className="text-xs uppercase tracking-[0.16em] text-primary">{project.status}</p>
-              <h3 className="mt-3 font-display text-2xl text-on-surface">{project.name}</h3>
-              <p className="mt-3 leading-relaxed text-on-surface-variant">{project.body}</p>
-              <a className="mt-5 inline-block text-sm text-primary underline" href={project.href}>
-                {project.href.replace(/^https:\/\//, "")}
-              </a>
-            </article>
-          ))}
-        </div>
-      </Section>
-
-      <Section id="contact" kicker="Contact" title="Write, or go back to the site.">
-        <p className={lede}>
-          For a language job, use the request form on{" "}
-          <a className="text-primary underline" href={site}>
-            multilingual.no
-          </a>
-          . For this CV, write to{" "}
-          <a className="text-primary underline" href="mailto:zeki@multilingual.no">
-            zeki@multilingual.no
-          </a>
-          .
-        </p>
-        <p className="mt-6 text-sm text-on-surface-variant">Trondheim, Norway · +47 455 46 080</p>
-      </Section>
+      </section>
     </main>
-  );
-}
-
-function Section({
-  id,
-  kicker: label,
-  title,
-  children,
-}: {
-  id: string;
-  kicker: string;
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <section id={id} className="border-b border-outline-variant py-20 md:py-28">
-      <Reveal>
-        <div className={container}>
-          <p className={kicker}>{label}</p>
-          <h2 className={`${h2} mt-4 max-w-3xl`}>{title}</h2>
-          <div className="mt-10">{children}</div>
-        </div>
-      </Reveal>
-    </section>
-  );
-}
-
-function Reveal({ children }: { children: ReactNode }) {
-  const reduce = useReducedMotion();
-  const narrow = useMediaQuery("(max-width: 767px)");
-  if (reduce || narrow) return <>{children}</>;
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-      transition={{ duration: 0.45, ease: "easeOut" }}
-    >
-      {children}
-    </motion.div>
   );
 }

@@ -1,0 +1,38 @@
+@media print {
+  body:has(.cv) #root > div:has(> #content) > :not(#content),
+  body:has(.cv) #content ~ * {
+    display: none;
+  }
+
+  body:has(.cv), body:has(.cv) #root * {
+    background: white;
+    font-family: Arial, sans-serif;
+    letter-spacing: normal;
+    color: #171c26;
+    border-color: #999;
+    min-height: 0;
+  }
+
+  .cv {
+    padding: 0;
+    font-size: 10pt;
+  }
+
+  .cv header, .cv-columns {
+    grid-template-columns: 2fr 1fr;
+    gap: 20pt;
+    padding-block: 12pt;
+  }
+
+  .cv h1 { font-size: 34pt; margin-top: 10pt; }
+  .cv h2 { font-size: 19pt; }
+  .cv h3 { font-size: 13pt; }
+  .cv p, .cv dd { font-size: 10pt; line-height: 1.35; }
+  .cv :is(p, dl, ol, ul, #credentials, h3) { margin-top: 6pt; }
+  .cv ol li { display: block; margin-bottom: 10pt; }
+  .cv dl div { padding-block: 4pt; }
+  .cv #projects { padding-top: 12pt; }
+  .cv ul { grid-template-columns: repeat(3, 1fr); gap: 12pt; }
+  .cv ul li { padding-top: 4pt; }
+  .cv li { break-inside: avoid; }
+}

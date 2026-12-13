@@ -22,7 +22,7 @@ export default function Footer() {
         <div className="md:col-span-5">
           <p className="font-display text-4xl text-on-surface">Web-ID</p>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-on-surface-variant">
-            Language quality in Norwegian, Turkish, and English. Oslo, Norway.
+            Language quality in Norwegian, Turkish, and English. Norway.
           </p>
         </div>
         <nav aria-label="Footer" className="grid gap-10 sm:grid-cols-2 md:col-span-7">

@@ -66,7 +66,7 @@ export default function Home() {
   return (
     <main>
       <CinematicHero
-        kicker="Oslo"
+        kicker="Norway"
         showSignal
         title={
           <>
@@ -129,7 +129,7 @@ function About() {
           <h2 className={`${h2} mt-4`}>Mehmet Zeki Oguz</h2>
           <p className="mt-4 text-lg text-primary">Multilingual quality specialist</p>
           <p className={`${lede} mt-5`}>
-            Based in Oslo. The work covers localisation, language quality, terminology, evaluation
+            Based in Norway. The work covers localisation, language quality, terminology, evaluation
             of AI-written text, and interpretation, in Norwegian, Turkish, and English.
           </p>
           <Link to="/cv" className={`${btnSecondary} mt-8`}>
