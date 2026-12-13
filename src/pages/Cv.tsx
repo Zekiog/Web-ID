@@ -140,8 +140,8 @@ export default function Cv() {
   return (
     <main>
       <header className="border-b border-outline-variant pt-28 pb-16 md:pt-36 md:pb-24">
-        <div className={`${container} grid items-end gap-12 md:grid-cols-12`}>
-          <div className="md:col-span-7">
+        <div className={`${container} grid md:grid-cols-12`}>
+          <div className="md:col-span-9">
             <p className={kicker}>Trondheim · Remote</p>
             <h1 className="mt-4 font-display text-[clamp(2.75rem,6vw,5.25rem)] leading-[0.94] tracking-[-0.035em] text-on-surface">
               Mehmet Zeki Oguz
@@ -168,17 +168,6 @@ export default function Cv() {
                 GitHub
               </a>
             </p>
-          </div>
-          <div className="md:col-span-4 md:col-start-9">
-            <div className="aspect-[4/5] overflow-hidden border border-outline-variant bg-surface-container">
-              <img
-                src="/founder.jpg"
-                alt="Portrait of Mehmet Zeki Oguz"
-                width={1024}
-                height={1024}
-                className="h-full w-full object-cover object-[center_18%]"
-              />
-            </div>
           </div>
         </div>
       </header>

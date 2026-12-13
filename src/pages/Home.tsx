@@ -109,8 +109,8 @@ export default function Home() {
 }
 
 const languages = [
-  { label: "Norsk", lang: "nb" },
-  { label: "Türkçe", lang: "tr" },
+  { label: "Norwegian", lang: "en" },
+  { label: "Turkish", lang: "en" },
   { label: "English", lang: "en" },
 ];
 
@@ -120,38 +120,11 @@ function About() {
   const motionOn = reduce !== true && !narrow;
   const ref = useRef<HTMLElement>(null);
   const progress = useScrub(ref, ["start end", "end start"]);
-  const y = useTransform(progress, [0, 1], ["8%", "-8%"]);
 
   return (
     <section id="about" ref={ref} className="border-t border-outline-variant py-24 md:py-32">
       <div className={`${container} grid items-center gap-12 md:grid-cols-12`}>
-        <div className="md:col-span-5">
-          <div className="aspect-[4/5] overflow-hidden border border-outline-variant bg-surface-container">
-            {motionOn ? (
-              <motion.img
-                src="/founder.jpg"
-                alt="Portrait of Mehmet Zeki Oguz"
-                width={1024}
-                height={1024}
-                loading="lazy"
-                decoding="async"
-                style={{ y }}
-                className="h-[116%] w-full max-w-none object-cover object-[center_18%]"
-              />
-            ) : (
-              <img
-                src="/founder.jpg"
-                alt="Portrait of Mehmet Zeki Oguz"
-                width={1024}
-                height={1024}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover object-[center_18%]"
-              />
-            )}
-          </div>
-        </div>
-        <div className="md:col-span-6 md:col-start-7">
+        <div className="md:col-span-7">
           <p className={kicker}>About</p>
           <h2 className={`${h2} mt-4`}>Mehmet Zeki Oguz</h2>
           <p className="mt-4 text-lg text-primary">Multilingual quality specialist</p>
@@ -162,10 +135,12 @@ function About() {
           <Link to="/cv" className={`${btnSecondary} mt-8`}>
             Read the CV
           </Link>
-          <ul className="mt-10 space-y-2">
+        </div>
+        <div className="md:col-span-4 md:col-start-9">
+          <ul className="space-y-2">
             {languages.map((language, index) => (
               <LanguageLine
-                key={language.lang}
+                key={language.label}
                 label={language.label}
                 lang={language.lang}
                 index={index}

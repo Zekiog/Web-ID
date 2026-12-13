@@ -36,7 +36,7 @@ export default function Impressum() {
         <section>
           <h2 className="font-h2 text-[24px] text-on-surface mb-4 font-semibold">Contact</h2>
           <p className="font-body-md leading-relaxed">
-            <strong>Email:</strong> contact@multilingual.no
+            <strong>Email:</strong> zeki@multilingual.no
           </p>
         </section>
 

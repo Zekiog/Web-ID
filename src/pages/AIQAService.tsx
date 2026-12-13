@@ -103,8 +103,8 @@ export default function AIQAService() {
             <h2 className={h2}>Send a sample.</h2>
             <p className={`${lede} mt-4`}>
               Describe the output and the language in the request form, or write to{" "}
-              <a className="text-primary underline" href="mailto:contact@multilingual.no">
-                contact@multilingual.no
+              <a className="text-primary underline" href="mailto:zeki@multilingual.no">
+                zeki@multilingual.no
               </a>
               .
             </p>

@@ -128,7 +128,7 @@ export default function RequestServices() {
     } catch (err) {
       console.error("Firebase Error: ", err);
       setSubmitError(
-        "The request was not submitted. Check the connection and try again, or email support@multilingual.no.",
+        "The request was not submitted. Check the connection and try again, or email zeki@multilingual.no.",
       );
     } finally {
       setIsSubmitting(false);
@@ -453,8 +453,8 @@ export default function RequestServices() {
             </ol>
             <p className="mt-8 border-t border-outline-variant pt-5 text-sm text-on-surface-variant">
               Or write to{" "}
-              <a className="text-primary hover:underline" href="mailto:contact@multilingual.no">
-                contact@multilingual.no
+              <a className="text-primary hover:underline" href="mailto:zeki@multilingual.no">
+                zeki@multilingual.no
               </a>
             </p>
           </div>

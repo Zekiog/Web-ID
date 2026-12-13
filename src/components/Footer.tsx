@@ -50,10 +50,10 @@ export default function Footer() {
               ))}
             </ul>
             <a
-              href="mailto:contact@multilingual.no"
+              href="mailto:zeki@multilingual.no"
               className="mt-5 inline-block text-sm text-primary hover:underline"
             >
-              contact@multilingual.no
+              zeki@multilingual.no
             </a>
           </div>
         </nav>
